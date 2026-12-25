@@ -19,24 +19,28 @@
   },
   "languages": {
     "JavaScript": {
+      "language_servers": ["!eslint", "..."],
       "format_on_save": "on",
       "prettier": { "allowed": false },
       "code_actions_on_format": { "source.fixAll.oxc": true },
       "formatter": [{ "language_server": { "name": "oxfmt" } }]
     },
     "MDX": {
+      "language_servers": ["!eslint", "..."],
       "format_on_save": "on",
       "prettier": { "allowed": false },
       "code_actions_on_format": { "source.fixAll.oxc": true },
       "formatter": [{ "language_server": { "name": "oxfmt" } }]
     },
     "TypeScript": {
+      "language_servers": ["!eslint", "..."],
       "format_on_save": "on",
       "prettier": { "allowed": false },
       "code_actions_on_format": { "source.fixAll.oxc": true },
       "formatter": [{ "language_server": { "name": "oxfmt" } }]
     },
     "Astro": {
+      "language_servers": ["!eslint", "..."],
       "format_on_save": "on",
       "prettier": { "allowed": false },
       "code_actions_on_format": { "source.fixAll.oxc": true },
