@@ -6,15 +6,15 @@ const { frontmatter, headings = [] } = Astro.props;
 ---
 
 <style>
-    .post-content :global(h2),
-    .post-content :global(h3) {
-        scroll-margin-top: 4rem;
-    }
+  .post-content :global(h2),
+  .post-content :global(h3) {
+    scroll-margin-top: 4rem;
+  }
 </style>
 
 <BaseLayout page_title={frontmatter.title}>
-    <article class="post-content">
-        <slot />
-    </article>
-    <TableOfContents headings={headings} />
+  <article class="post-content">
+    <slot />
+  </article>
+  <TableOfContents headings={headings} />
 </BaseLayout>

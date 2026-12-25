@@ -6,32 +6,32 @@ import "../styles/global.css";
 ---
 
 <style>
-    header {
-        z-index: 100;
-        position: sticky;
-        top: 0;
-        display: flex;
-        outline: 1px solid var(--secondary-color);
-        background-color: var(--main-color);
-        background-attachment: fixed;
-        justify-content: space-between;
-        align-items: center;
-        padding: 0 1rem;
-    }
+  header {
+    z-index: 100;
+    position: sticky;
+    top: 0;
+    display: flex;
+    outline: 1px solid var(--secondary-color);
+    background-color: var(--main-color);
+    background-attachment: fixed;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1rem;
+  }
 
-    .logo {
-        padding: 0.5rem;
-        filter: brightness(0.8);
-        transition: filter 0.3s ease;
-    }
-    .logo:hover {
-        filter: brightness(1.1);
-    }
+  .logo {
+    padding: 0.5rem;
+    filter: brightness(0.8);
+    transition: filter 0.3s ease;
+  }
+  .logo:hover {
+    filter: brightness(1.1);
+  }
 </style>
 
 <header>
-    <a href="/"
-        ><Image src={Logo} alt="Logo" width={80} class="logo" format="png" /></a
-    >
-    <Navigation />
+  <a href="/">
+    <Image src={Logo} alt="Logo" width={80} class="logo" format="png" />
+  </a>
+  <Navigation />
 </header>

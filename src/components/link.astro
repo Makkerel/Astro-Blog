@@ -5,28 +5,28 @@ const external = /^https?:\/\//.test(url);
 ---
 
 <style>
-    a {
-        color: var(--accent-color);
-    }
+  a {
+    color: var(--accent-color);
+  }
 
-    a:hover {
-        filter: brightness(150%);
-    }
+  a:hover {
+    filter: brightness(150%);
+  }
 
-    a[data-external]::after {
-        content: "↗";
-        font-size: 60%;
-        position: relative;
-        top: -0.2rem;
-    }
+  a[data-external]::after {
+    content: "↗";
+    font-size: 60%;
+    position: relative;
+    top: -0.2rem;
+  }
 </style>
 
 <a
-    href={url}
-    class={className}
-    data-external={external || undefined}
-    target={external ? "_blank" : undefined}
-    rel={external ? "noopener noreferrer" : undefined}
+  href={url}
+  class={className}
+  data-external={external || undefined}
+  target={external ? "_blank" : undefined}
+  rel={external ? "noopener noreferrer" : undefined}
 >
-    <slot>{name}</slot>
+  <slot>{name}</slot>
 </a>

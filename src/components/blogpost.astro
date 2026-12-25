@@ -3,36 +3,37 @@ const { url, title, date, description } = Astro.props;
 ---
 
 <style>
-    .post {
-        outline: 1px solid var(--secondary-color);
-        margin: 0;
-        transition: filter 0.3s ease;
-    }
+  .post {
+    outline: 1px solid var(--secondary-color);
+    margin: 0;
+    transition: filter 0.3s ease;
+  }
 
-    .post:hover {
-        filter: brightness(150%);
-    }
+  .post:hover {
+    filter: brightness(150%);
+  }
 
-    .title {
-        font-size: 130%;
-    }
+  .title {
+    font-size: 130%;
+  }
 
-    time {
-        font-size: 80%;
-        opacity: 70%;
-    }
+  time {
+    font-size: 80%;
+    opacity: 70%;
+  }
 
-    .description {
-        font-size: 105%;
-    }
+  .description {
+    font-size: 105%;
+  }
 </style>
 <section class="post">
-    <a href={url}>
-        <p>
-            <span class="title">{title}</span>
-            <br />
-            <time datetime={date}>{date.toString().slice(0, 10)}</time><br />
-            <span class="description">{description}</span>
-        </p>
-    </a>
+  <a href={url}>
+    <p>
+      <span class="title">{title}</span>
+      <br />
+      <time datetime={date}>{date.toString().slice(0, 10)}</time>
+      <br />
+      <span class="description">{description}</span>
+    </p>
+  </a>
 </section>
