@@ -36,10 +36,7 @@ const { text, label = "Copy to clipboard" } = Astro.props;
     filter: brightness(150%);
   }
 
-  .copy-btn .check-icon {
-    display: none;
-  }
-
+  .copy-btn .check-icon,
   .copy-btn.copied .copy-icon {
     display: none;
   }
@@ -51,27 +48,20 @@ const { text, label = "Copy to clipboard" } = Astro.props;
 </style>
 
 <script>
-  if (!document.documentElement.dataset.copyDelegated) {
-    document.documentElement.dataset.copyDelegated = "true";
+  const timers = new WeakMap<HTMLButtonElement, ReturnType<typeof setTimeout>>();
 
-    document.addEventListener("click", async (e) => {
-      const btn = (e.target as Element).closest<HTMLButtonElement>(".copy-btn");
-      if (!btn) return;
+  document.addEventListener("click", async (e) => {
+    const btn = (e.target as Element).closest<HTMLButtonElement>(".copy-btn");
+    if (!btn) return;
 
-      try {
-        await navigator.clipboard.writeText(btn.dataset.copy ?? "");
-        btn.classList.add("copied");
-
-        const existing = btn.dataset.resetId;
-        if (existing) clearTimeout(Number(existing));
-
-        btn.dataset.resetId = String(
-          setTimeout(() => {
-            btn.classList.remove("copied");
-            delete btn.dataset.resetId;
-          }, 2000),
-        );
-      } catch {}
-    });
-  }
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy ?? "");
+      btn.classList.add("copied");
+      clearTimeout(timers.get(btn));
+      timers.set(
+        btn,
+        setTimeout(() => btn.classList.remove("copied"), 2000),
+      );
+    } catch {}
+  });
 </script>

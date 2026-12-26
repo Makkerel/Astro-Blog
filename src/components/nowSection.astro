@@ -11,12 +11,8 @@ interface Props {
 const { title, image, alt } = Astro.props;
 ---
 
-<section class="now-section">
-  <div class="now-section-content">
-    <h2>{title}</h2>
-    <div class="now-section-image-wrap">
-      <Image src={image} alt={alt} width={1000} class="now-section-image" />
-    </div>
-    <slot />
-  </div>
+<section>
+  <h2>{title}</h2>
+  <Image src={image} alt={alt} width={1000} />
+  <slot />
 </section>

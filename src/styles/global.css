@@ -76,7 +76,7 @@ h6 {
   border-block: 1px solid var(--border-color);
   padding-inline: 1rem;
   color: var(--text-color);
-  margin: 0px;
+  margin: 0;
 }
 
 h1 {
@@ -96,7 +96,6 @@ h3 {
 p {
   margin: 0;
   padding: 1rem;
-  line-height: 1.6;
   font-family: var(--font-atkinson), sans-serif;
 }
 

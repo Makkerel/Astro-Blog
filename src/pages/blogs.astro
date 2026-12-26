@@ -2,24 +2,18 @@
 import BaseLayout from "../layouts/baseLayout.astro";
 import Blogpost from "../components/blogpost.astro";
 import Tags from "../components/tags.astro";
-import "../styles/global.css";
+import { getPosts } from "../scripts/posts";
 
-const all_posts = Object.values(import.meta.glob("./posts/*.mdx", { eager: true }));
+const all_posts = getPosts();
 const page_title = "Blog";
 
-const all_tags = [...new Set(all_posts.flatMap((post: any) => post.frontmatter.tags ?? []))].sort();
-
-all_posts.sort((a: any, b: any) => {
-  if (a.frontmatter.date < b.frontmatter.date) return 1;
-  if (a.frontmatter.date > b.frontmatter.date) return -1;
-  return 0;
-});
+const all_tags = [...new Set(all_posts.flatMap((post) => post.frontmatter.tags ?? []))].sort();
 ---
 
 <BaseLayout page_title={page_title}>
   <h1>Blogs</h1>
   <Tags tags={all_tags} heading={false} />
-  {all_posts.map((post: any) => (
+  {all_posts.map((post) => (
     <Blogpost
       url={post.url}
       title={post.frontmatter.title}
