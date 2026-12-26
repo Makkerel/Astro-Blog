@@ -8,7 +8,14 @@ const { frontmatter, headings = [] } = Astro.props;
 <style>
   .post-content :global(h2),
   .post-content :global(h3) {
-    scroll-margin-top: 4rem;
+    scroll-margin-top: 1rem;
+  }
+
+  @media (max-width: 1100px) {
+    .post-content :global(h2),
+    .post-content :global(h3) {
+      scroll-margin-top: 4rem;
+    }
   }
 </style>
 
@@ -16,5 +23,5 @@ const { frontmatter, headings = [] } = Astro.props;
   <article class="post-content">
     <slot />
   </article>
-  <TableOfContents headings={headings} />
+  <TableOfContents slot="aside" headings={headings} title={frontmatter.title} />
 </BaseLayout>

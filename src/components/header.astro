@@ -7,16 +7,20 @@ import "../styles/global.css";
 
 <style>
   header {
+    grid-area: header;
+    justify-self: end;
+    width: var(--sidebar-width);
     z-index: 100;
     position: sticky;
     top: 0;
+    height: 100vh;
     display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem 1rem;
     outline: 1px solid var(--secondary-color);
     background-color: var(--main-color);
-    background-attachment: fixed;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 1rem;
   }
 
   .logo {
@@ -26,6 +30,17 @@ import "../styles/global.css";
   }
   .logo:hover {
     filter: brightness(1.1);
+  }
+
+  @media (max-width: 1100px) {
+    header {
+      justify-self: stretch;
+      width: auto;
+      height: auto;
+      flex-direction: row;
+      justify-content: space-between;
+      padding: 0 1rem;
+    }
   }
 </style>
 
