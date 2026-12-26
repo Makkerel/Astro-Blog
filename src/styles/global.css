@@ -12,8 +12,9 @@
   /*#201a23*/
   --main-color: light-dark(#e6e8e6ff, #171718);
   --text-color: light-dark(#231f20ff, #e0e0e0);
-  --accent-color: light-dark(#006992, #0075a3);
-  --secondary-color: light-dark(#717171, #717171);
+  --accent-color: light-dark(#0077a8, #38a3d1);
+  --secondary-color: light-dark(#666666, #8e8e93);
+  --border-color: light-dark(#b4b8b4, #343438);
   --tertiary-color: light-dark(#00c6b5ff, #00c6b5ff);
   --content-width: 1000px;
   --sidebar-width: 160px;
@@ -61,7 +62,7 @@ h4,
 h5,
 h6 {
   font-family: var(--font-exo-2), sans-serif;
-  outline: 1px solid var(--secondary-color);
+  outline: 1px solid var(--border-color);
   padding-left: 1rem;
   padding-right: 1rem;
   color: var(--text-color);
@@ -96,7 +97,7 @@ a {
 main {
   grid-area: main;
   min-width: 0;
-  outline: 1px solid var(--secondary-color);
+  outline: 1px solid var(--border-color);
 }
 
 footer {

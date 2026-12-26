@@ -27,17 +27,24 @@ const colors: ColorEntry[] = [
   {
     name: "Accent",
     variable: "--accent-color",
-    light: "#006992",
-    dark: "#0075a3",
+    light: "#0077a8",
+    dark: "#38a3d1",
     description:
       "Links, table of contents highlights, and any other things that requires emphasis.",
   },
   {
     name: "Secondary",
     variable: "--secondary-color",
-    light: "#717171",
-    dark: "#717171",
-    description: 'Borders, outlines, muted UI text, and used when needing a "softer" color.',
+    light: "#666666",
+    dark: "#8e8e93",
+    description: 'Muted UI text and used when needing a "softer" color.',
+  },
+  {
+    name: "Border",
+    variable: "--border-color",
+    light: "#b4b8b4",
+    dark: "#343438",
+    description: "Soft grid lines, borders, and outlines.",
   },
   {
     name: "Tertiary",
@@ -93,7 +100,7 @@ const colors: ColorEntry[] = [
     display: grid;
     grid-template-columns: auto 1fr;
     gap: 1rem;
-    outline: 1px solid var(--secondary-color);
+    outline: 1px solid var(--border-color);
     padding: 1rem;
   }
 
@@ -109,7 +116,7 @@ const colors: ColorEntry[] = [
   }
 
   .swatch {
-    border: 1px solid var(--secondary-color);
+    border: 1px solid var(--border-color);
     width: 2.25rem;
     height: 2.25rem;
   }
