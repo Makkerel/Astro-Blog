@@ -40,21 +40,22 @@ const links = [
 
 <style>
   .find-me-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    display: flex;
+    flex-direction: column;
   }
 
   .find-me-item {
     display: flex;
-    flex-direction: column;
+    justify-content: space-between;
     align-items: center;
-    padding: 1rem;
-    border: 1px solid var(--border-color);
-    transition: filter 0.3s ease;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    border-top: 1px solid var(--border-color);
+    transition: background-color 0.2s ease;
   }
 
   .find-me-item:hover {
-    filter: brightness(150%);
+    background-color: var(--surface-color);
   }
 
   .find-me-name {
@@ -71,17 +72,5 @@ const links = [
   .email-address {
     padding-right: 0.25rem;
     font-family: var(--font-share-tech);
-  }
-
-  @media (max-width: 600px) {
-    .find-me-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .find-me-item {
-      border-right: none;
-      border-left: none;
-      border-bottom: 1px solid var(--border-color);
-    }
   }
 </style>

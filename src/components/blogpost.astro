@@ -4,13 +4,19 @@ const { url, title, date, description } = Astro.props;
 
 <style>
   .post {
-    outline: 1px solid var(--border-color);
-    margin: 0;
-    transition: filter 0.3s ease;
+    margin: 0.5rem;
+    border: 1px solid var(--border-color);
+    will-change: transform;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
   }
 
   .post:hover {
-    filter: brightness(150%);
+    transform: translateY(-1.5px);
+    background-color: var(--surface-color);
+    box-shadow: 4px 6px 3px light-dark(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.35));
   }
 
   .title {
