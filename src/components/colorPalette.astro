@@ -10,11 +10,25 @@ interface ColorEntry {
 
 const colors: ColorEntry[] = [
   {
+    name: "Background",
+    variable: "--background-color",
+    light: "#d8dcd8",
+    dark: "#0e0e10",
+    description: "Color of the backgrond behind the main text areas.",
+  },
+  {
     name: "Main",
     variable: "--main-color",
     light: "#e6e8e6",
     dark: "#171718",
-    description: "Main background color for the website.",
+    description: "This is the background color for all the text areas.",
+  },
+  {
+    name: "Surface",
+    variable: "--surface-color",
+    light: "#eef0ee",
+    dark: "#1e1e21",
+    description: "Color used for when stuff hovers.",
   },
   {
     name: "Text",
@@ -136,7 +150,7 @@ const colors: ColorEntry[] = [
 
   .color-meta strong {
     display: block;
-    font-family: var(--font-exo-2), sans-serif;
+    font-family: var(--font-heading), sans-serif;
     font-size: 1.25rem;
   }
 

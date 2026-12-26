@@ -16,10 +16,10 @@ export default defineConfig({
       subsets: ["latin"],
     },
     {
-      name: "Exo 2",
-      cssVariable: "--font-exo-2",
+      name: "Tilt Neon",
+      cssVariable: "--font-heading",
       provider: fontProviders.google(),
-      weights: [700],
+      weights: [400],
       styles: ["normal"],
       subsets: ["latin"],
     },
