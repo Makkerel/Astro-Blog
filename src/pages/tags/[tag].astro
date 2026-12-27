@@ -18,9 +18,7 @@ const { posts } = Astro.props;
 
 <BaseLayout page_title={tag}>
   <div class="page-header">
-    <p class="page-title">
-      <span class="title-tag">{tag}</span> Posts
-    </p>
+    <h2>{tag}</h2>
     <p class="back-link">
       <a href="/blogs/" id="tag-back-link">
         ← All posts
@@ -43,15 +41,7 @@ const { posts } = Astro.props;
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
-  }
-
-  .page-title {
-    font-size: 1.2rem;
-    font-family: var(--font-heading);
-  }
-
-  .title-tag {
-    color: var(--tertiary-color);
+    border-bottom: 1px solid var(--border-color);
   }
 
   .back-link {
@@ -65,6 +55,10 @@ const { posts } = Astro.props;
 
   .back-link a:hover {
     filter: brightness(150%);
+  }
+
+  h2 {
+    border: none;
   }
 </style>
 

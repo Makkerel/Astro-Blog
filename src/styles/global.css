@@ -9,10 +9,10 @@
   color-scheme: light dark;
 
   /*Dark Theme*/
-  --background-color: light-dark(#d8dcd8, #0e0e10);
   --main-color: light-dark(#e6e8e6ff, #171718);
   --surface-color: light-dark(#eef0ee, #1e1e21);
   --text-color: light-dark(#231f20ff, #e0e0e0);
+  --heading-color: light-dark(#8c561b, #e0ac69);
   --accent-color: light-dark(#0077a8, #38a3d1);
   --secondary-color: light-dark(#666666, #8e8e93);
   --border-color: light-dark(#b4b8b4, #343438);
@@ -22,7 +22,7 @@
 }
 
 html {
-  background-color: var(--background-color);
+  background-color: var(--main-color);
   font-family: var(--font-share-tech), sans-serif;
   font-size: 22px;
   color: var(--text-color);
@@ -52,15 +52,6 @@ body {
   color: var(--text-color);
 }
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: url("/grid-warp.svg") no-repeat center / cover;
-}
-
 img {
   max-width: 100%;
   height: auto;
@@ -75,7 +66,7 @@ h6 {
   font-family: var(--font-heading), sans-serif;
   border-block: 1px solid var(--border-color);
   padding-inline: 1rem;
-  color: var(--text-color);
+  color: var(--heading-color);
   margin: 0;
 }
 
@@ -107,8 +98,6 @@ a {
 main {
   grid-area: main;
   min-width: 0;
-  background-color: var(--main-color);
-  box-shadow: 0 0 10px 3px color-mix(in srgb, var(--main-color), var(--background-color));
 }
 
 footer {

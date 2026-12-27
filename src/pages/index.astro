@@ -15,20 +15,8 @@ const stick_images = Object.values(stick_figures);
 ---
 
 <style>
-  .intro_paragraph {
-    display: flex;
-    place-items: center;
-  }
-
-  .intro_p {
-    flex: 2;
-    min-width: 0;
-  }
-
-  .intro_img {
-    text-align: center;
-    flex: 1;
-    min-width: 300px;
+  .stickman-aside {
+    display: none;
   }
 
   #img_container {
@@ -76,13 +64,18 @@ const stick_images = Object.values(stick_figures);
     filter: brightness(150%);
   }
 
-  @media (max-width: 768px) {
-    .intro_paragraph {
+  @media (min-width: 1400px) {
+    .stickman-aside {
+      display: flex;
       flex-direction: column;
-    }
-
-    .intro_img {
-      margin: 0 auto;
+      align-items: center;
+      grid-area: toc;
+      align-self: start;
+      justify-self: start;
+      position: sticky;
+      top: 2rem;
+      width: 100%;
+      max-width: 300px;
     }
   }
 
@@ -115,24 +108,20 @@ const stick_images = Object.values(stick_figures);
 </script>
 
 <BaseLayout page_title={page_title}>
-  <h1>{page_title}</h1>
-  <div class="intro_paragraph">
-    <div class="intro_p">
-      <p>
-        Hi I'm Kevin and this website serves as the corner of the internet where I put my stuff. I'm
-        currently a student at UCSB studying computer science with a minor in math.
-      </p>
+  <aside slot="aside" class="stickman-aside">
+    Click Me!
+    <div id="img_container">
+      <Image src={stick_images[0]()} alt="begin_image" class="img_list active" width={300} />
+      {stick_images.slice(1).map((image) => (
+        <Image src={image()} alt="stick man" class="img_list" width={300} />
+      ))}
     </div>
-    <div class="intro_img">
-      Click Me!
-      <div id="img_container">
-        <Image src={stick_images[0]()} alt="begin_image" class="img_list active" width={300} />
-        {stick_images.slice(1).map((image) => (
-          <Image src={image()} alt="stick man" class="img_list" width={300} />
-        ))}
-      </div>
-    </div>
-  </div>
+  </aside>
+  <h1>Hello There</h1>
+  <p>
+    Hi I'm Kevin and this website serves as the corner of the internet where I put my stuff. I'm
+    currently a student at UCSB studying computer science with a minor in math.
+  </p>
   <h2>What To Expect Here</h2>
   <p>
     Most of the stuff here is text but I'm learning to draw so hopefully I have some artwork here
@@ -142,8 +131,8 @@ const stick_images = Object.values(stick_figures);
   <p>
     You can learn more about the website itself by going to the{" "}
     <Link link="/collophon" name="collophon" /> and if you want to know more about me go to the{" "}
-    <Link link="/about" name="about" /> page. Final note links with an arrow are external links and
-    anything without the arrow are internal links.
+    <Link link="/about" name="about" /> page. One final note, links with an arrow are external links
+    and links without the arrow are internal links.
   </p>
   <div class="page-header">
     <h2>Recent Blogs</h2>
