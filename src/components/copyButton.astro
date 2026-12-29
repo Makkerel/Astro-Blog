@@ -9,12 +9,6 @@ interface Props {
 const { text, label = "Copy to clipboard" } = Astro.props;
 ---
 
-<button type="button" class="copy-btn" data-copy={text} aria-label={label}>
-  <slot />
-  <Copy size={18} class="copy-icon" aria-hidden="true" />
-  <Check size={18} class="check-icon" aria-hidden="true" />
-</button>
-
 <style>
   .copy-btn {
     line-height: 1.6;
@@ -65,3 +59,9 @@ const { text, label = "Copy to clipboard" } = Astro.props;
     } catch {}
   });
 </script>
+
+<button type="button" class="copy-btn" data-copy={text} aria-label={label}>
+  <slot />
+  <Copy size={18} class="copy-icon" aria-hidden="true" />
+  <Check size={18} class="check-icon" aria-hidden="true" />
+</button>

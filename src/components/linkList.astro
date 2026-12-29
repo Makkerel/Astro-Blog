@@ -15,18 +15,6 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<ul class="link-list">
-  {items.map(({ name, link, description }) => (
-    <li class="link-list-item">
-      <ChevronsRight size={24} class="link-list-marker" aria-hidden="true" />
-      <span class="link-list-content">
-        <Link {link} {name} />
-        <span class="link-list-desc"> {description}</span>
-      </span>
-    </li>
-  ))}
-</ul>
-
 <style>
   .link-list {
     list-style: none;
@@ -49,3 +37,15 @@ const { items } = Astro.props;
     color: var(--tertiary-color);
   }
 </style>
+
+<ul class="link-list">
+  {items.map(({ name, link, description }) => (
+    <li class="link-list-item">
+      <ChevronsRight size={24} class="link-list-marker" aria-hidden="true" />
+      <span class="link-list-content">
+        <Link {link} {name} />
+        <span class="link-list-desc"> {description}</span>
+      </span>
+    </li>
+  ))}
+</ul>

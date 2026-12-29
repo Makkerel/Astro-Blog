@@ -14,23 +14,6 @@ const { headings, title } = Astro.props;
 const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
 ---
 
-{tocHeadings.length > 0 && (
-  <aside class="toc">
-    <nav aria-label="Table of contents">
-      <a href="#" class="toc-title">
-        {title}
-      </a>
-      <ul class="toc-list">
-        {tocHeadings.map((heading) => (
-          <li class:list={["toc-item", heading.depth === 3 && "toc-item-nested"]}>
-            <a href={`#${heading.slug}`}>{heading.text}</a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  </aside>
-)}
-
 <style>
   .toc {
     display: none;
@@ -137,3 +120,20 @@ const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
 
   document.addEventListener("astro:page-load", initTocSpy);
 </script>
+
+{tocHeadings.length > 0 && (
+  <aside class="toc">
+    <nav aria-label="Table of contents">
+      <a href="#" class="toc-title">
+        {title}
+      </a>
+      <ul class="toc-list">
+        {tocHeadings.map((heading) => (
+          <li class:list={["toc-item", heading.depth === 3 && "toc-item-nested"]}>
+            <a href={`#${heading.slug}`}>{heading.text}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </aside>
+)}

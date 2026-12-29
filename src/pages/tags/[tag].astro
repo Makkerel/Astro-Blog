@@ -16,25 +16,6 @@ const { tag } = Astro.params;
 const { posts } = Astro.props;
 ---
 
-<BaseLayout page_title={tag}>
-  <div class="page-header">
-    <h2>{tag}</h2>
-    <p class="back-link">
-      <a href="/blogs/" id="tag-back-link">
-        ← All posts
-      </a>
-    </p>
-  </div>
-  {posts.map((post) => (
-    <Blogpost
-      url={post.url}
-      title={post.frontmatter.title}
-      date={post.frontmatter.date}
-      description={post.frontmatter.description}
-    />
-  ))}
-</BaseLayout>
-
 <style>
   .page-header {
     display: flex;
@@ -77,3 +58,22 @@ const { posts } = Astro.props;
 
   document.addEventListener("astro:page-load", updateBackLink);
 </script>
+
+<BaseLayout page_title={tag}>
+  <div class="page-header">
+    <h2>{tag}</h2>
+    <p class="back-link">
+      <a href="/blogs/" id="tag-back-link">
+        ← All posts
+      </a>
+    </p>
+  </div>
+  {posts.map((post) => (
+    <Blogpost
+      url={post.url}
+      title={post.frontmatter.title}
+      date={post.frontmatter.date}
+      description={post.frontmatter.description}
+    />
+  ))}
+</BaseLayout>

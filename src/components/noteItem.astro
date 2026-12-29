@@ -8,16 +8,6 @@ interface Props {
 const { title, url, description } = Astro.props;
 ---
 
-<div class="note-item">
-  <div class="note-info">
-    <span class="note-title">{title}</span>
-    {description && <span class="note-desc">{description}</span>}
-  </div>
-  <a class="note-link" href={url} target="_blank" rel="noopener noreferrer">
-    PDF
-  </a>
-</div>
-
 <style>
   .note-item {
     display: flex;
@@ -61,3 +51,13 @@ const { title, url, description } = Astro.props;
     top: -0.2rem;
   }
 </style>
+
+<div class="note-item">
+  <div class="note-info">
+    <span class="note-title">{title}</span>
+    {description && <span class="note-desc">{description}</span>}
+  </div>
+  <a class="note-link" href={url} target="_blank" rel="noopener noreferrer">
+    PDF
+  </a>
+</div>

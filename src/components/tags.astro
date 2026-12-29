@@ -16,19 +16,6 @@ function tagHref(tag: string) {
 }
 ---
 
-{tags.length > 0 && (
-  <>
-    {heading && <h3>Tags</h3>}
-    <div class="tags">
-      {tags.map((tag) => (
-        <a href={tagHref(tag)} class="tag">
-          {tag}
-        </a>
-      ))}
-    </div>
-  </>
-)}
-
 <style>
   .tags {
     display: flex;
@@ -49,3 +36,16 @@ function tagHref(tag: string) {
     filter: brightness(150%);
   }
 </style>
+
+{tags.length > 0 && (
+  <>
+    {heading && <h3>Tags</h3>}
+    <div class="tags">
+      {tags.map((tag) => (
+        <a href={tagHref(tag)} class="tag">
+          {tag}
+        </a>
+      ))}
+    </div>
+  </>
+)}

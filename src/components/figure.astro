@@ -12,11 +12,6 @@ interface Props {
 const { src, alt, caption, width = 1000 } = Astro.props;
 ---
 
-<figure class="figure">
-  <Image src={src} alt={alt} layout="constrained" width={width} />
-  {caption && <figcaption>{caption}</figcaption>}
-</figure>
-
 <style>
   .figure {
     margin: 0;
@@ -27,3 +22,8 @@ const { src, alt, caption, width = 1000 } = Astro.props;
     font-size: 0.85rem;
   }
 </style>
+
+<figure class="figure">
+  <Image src={src} alt={alt} layout="constrained" width={width} />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

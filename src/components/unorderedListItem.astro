@@ -2,13 +2,6 @@
 import { ChevronRight } from "@lucide/astro";
 ---
 
-<li class="unordered-list-item">
-  <ChevronRight size={24} class="marker" aria-hidden="true" />
-  <span class="content">
-    <slot />
-  </span>
-</li>
-
 <style>
   .unordered-list-item {
     display: flex;
@@ -29,3 +22,10 @@ import { ChevronRight } from "@lucide/astro";
     display: none;
   }
 </style>
+
+<li class="unordered-list-item">
+  <ChevronRight size={24} class="marker" aria-hidden="true" />
+  <span class="content">
+    <slot />
+  </span>
+</li>

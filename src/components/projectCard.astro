@@ -15,23 +15,6 @@ const hasLinks = Boolean(github || demo || writeup);
 const hasFooter = Boolean(tech?.length || hasLinks);
 ---
 
-<article class="project-card">
-  <div class="title">{title}</div>
-  <p class="description">{description}</p>
-  {hasFooter && (
-    <div class="card-footer">
-      {tech && tech.length > 0 && <span class="tech">{tech.join(" · ")}</span>}
-      {hasLinks && (
-        <div class="links">
-          {github && <Link href={github} name="GitHub" />}
-          {demo && <Link href={demo} name="Demo" />}
-          {writeup && <Link href={writeup} name="Writeup" />}
-        </div>
-      )}
-    </div>
-  )}
-</article>
-
 <style>
   .project-card {
     display: flex;
@@ -83,3 +66,20 @@ const hasFooter = Boolean(tech?.length || hasLinks);
     margin-left: auto;
   }
 </style>
+
+<article class="project-card">
+  <div class="title">{title}</div>
+  <p class="description">{description}</p>
+  {hasFooter && (
+    <div class="card-footer">
+      {tech && tech.length > 0 && <span class="tech">{tech.join(" · ")}</span>}
+      {hasLinks && (
+        <div class="links">
+          {github && <Link href={github} name="GitHub" />}
+          {demo && <Link href={demo} name="Demo" />}
+          {writeup && <Link href={writeup} name="Writeup" />}
+        </div>
+      )}
+    </div>
+  )}
+</article>

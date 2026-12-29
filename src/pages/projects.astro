@@ -37,6 +37,28 @@ const notes = [
 ];
 ---
 
+<style>
+  .notes-list {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .notes-list :global(summary) {
+    padding: 0.35rem 0.75rem;
+    font-size: 1rem;
+  }
+
+  .notes-list :global(details > .note-item) {
+    padding-left: 2rem;
+  }
+
+  .notes-list :global(details > summary + .note-item) {
+    border-top: none;
+  }
+</style>
+
 <BaseLayout page_title={page_title}>
   <h1>Projects</h1>
   <p>A showcase for projects and formal notes meant for undergraduates studying CS and Math.</p>
@@ -60,25 +82,3 @@ const notes = [
     ))}
   </div>
 </BaseLayout>
-
-<style>
-  .notes-list {
-    display: flex;
-    flex-direction: column;
-    margin-bottom: 1rem;
-    border-bottom: 1px solid var(--border-color);
-  }
-
-  .notes-list :global(summary) {
-    padding: 0.35rem 0.75rem;
-    font-size: 1rem;
-  }
-
-  .notes-list :global(details > .note-item) {
-    padding-left: 2rem;
-  }
-
-  .notes-list :global(details > summary + .note-item) {
-    border-top: none;
-  }
-</style>
