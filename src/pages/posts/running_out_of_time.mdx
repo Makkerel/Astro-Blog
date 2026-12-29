@@ -9,11 +9,10 @@ tags: ["Life", "Philosophy"]
 
 import Title from "../../components/title.astro";
 import Tags from "../../components/tags.astro";
-import Blockquote from "../../components/blockquote.astro";
 import TimeImg from "../../assets/time_image.jpg";
 import { mdxComponents } from "../../scripts/mdxComponents";
 
-export const components = { ...mdxComponents, blockquote: Blockquote };
+export const components = mdxComponents;
 
 <Title
   title={frontmatter.title}

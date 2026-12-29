@@ -6,6 +6,12 @@ const { frontmatter, headings = [] } = Astro.props;
 ---
 
 <style>
+  .post-content :global(ul) {
+    list-style: none;
+    margin: 0 1rem;
+    padding: 0.5rem 0;
+  }
+
   .post-content :global(h2),
   .post-content :global(h3) {
     scroll-margin-top: 1rem;
