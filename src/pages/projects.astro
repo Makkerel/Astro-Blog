@@ -1,0 +1,84 @@
+---
+import BaseLayout from "../layouts/baseLayout.astro";
+import ProjectCard from "../components/projectCard.astro";
+import NoteItem from "../components/noteItem.astro";
+import Details from "../components/details.astro";
+
+const page_title = "Projects";
+
+const projects = [
+  {
+    title: "Kingdom of Cards",
+    description: "A fun short deck builder + kingdom builder video game",
+    tech: ["Unity", "C#"],
+    github: "https://github.com/Makkerel/KingdomOfCards",
+  },
+];
+
+const noteGroups = [
+  {
+    name: "Linear Algebra",
+    items: [
+      {
+        title: "Chapter 1: Vector Spaces",
+        url: "/Chapter1LinAlg.pdf",
+        description: "WIP intro for proof based linear algebra",
+      },
+    ],
+  },
+];
+
+const notes = [
+  {
+    title: "Online Bipartite Matching",
+    url: "/onlineBipartite.pdf",
+    description: "Discusses RANKING Algorithm for online bipartite matching",
+  },
+];
+---
+
+<BaseLayout page_title={page_title}>
+  <h1>Projects</h1>
+  <p>A showcase for projects and formal notes meant for undergraduates studying CS and Math.</p>
+
+  <h2>Programming</h2>
+  {projects.map((project) => (
+    <ProjectCard {...project} />
+  ))}
+
+  <h2>Notes & Reports</h2>
+  <div class="notes-list">
+    {noteGroups.map((group) => (
+      <Details name={group.name}>
+        {group.items.map((note) => (
+          <NoteItem {...note} />
+        ))}
+      </Details>
+    ))}
+    {notes.map((note) => (
+      <NoteItem {...note} />
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .notes-list {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .notes-list :global(summary) {
+    padding: 0.35rem 0.75rem;
+    font-size: 1rem;
+  }
+
+  .notes-list :global(details > .note-item) {
+    padding-left: 2rem;
+  }
+
+  .notes-list :global(details > summary + .note-item) {
+    border-top: none;
+  }
+</style>

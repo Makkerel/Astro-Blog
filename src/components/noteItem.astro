@@ -1,0 +1,63 @@
+---
+interface Props {
+  title: string;
+  url: string;
+  description?: string;
+}
+
+const { title, url, description } = Astro.props;
+---
+
+<div class="note-item">
+  <div class="note-info">
+    <span class="note-title">{title}</span>
+    {description && <span class="note-desc">{description}</span>}
+  </div>
+  <a class="note-link" href={url} target="_blank" rel="noopener noreferrer">
+    PDF
+  </a>
+</div>
+
+<style>
+  .note-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.25rem 1rem;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .note-info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.35;
+  }
+
+  .note-title {
+    font-size: 0.9rem;
+  }
+
+  .note-desc {
+    color: var(--secondary-color);
+    font-size: 0.75rem;
+  }
+
+  .note-link {
+    color: var(--accent-color);
+    font-size: 0.8rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .note-link:hover {
+    filter: brightness(150%);
+  }
+
+  .note-link::after {
+    content: "↗";
+    font-size: 60%;
+    position: relative;
+    top: -0.2rem;
+  }
+</style>
