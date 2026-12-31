@@ -1,0 +1,90 @@
+---
+layout: ../../layouts/markdownLayout.astro
+title: A Reflection on 2026
+author: Kevin Zhao
+description: "A semishort reflection about my 2026"
+date: 2026-12-30
+tags: ["Life"]
+---
+
+import Title from "../../components/title.astro";
+import Tags from "../../components/tags.astro";
+import { mdxComponents } from "../../scripts/mdxComponents";
+
+export const components = mdxComponents;
+
+<Title title={frontmatter.title} description={frontmatter.description} date={frontmatter.date} />
+
+This year was a blast from start to finish with a bunch of unexpected twists and turns. Some months
+were slow blurs that I barely remember while other months felt like a year had just unfolded before
+my eyes. Personally this may have been the most eventful year of life. At the very least its enough
+to warrent this little reflection.
+
+## Regrets
+
+I personally am not one to dwell on failures of the past but I think its still good to reflect on
+them and try to improve for my future self. Annoyingly I found this year to have had more regrets
+than I would've liked.
+
+- Said I would write proceeded to wrote exactly two blogs afterwards and stopped
+- Whole year pumping myself up to do leetcode; did 40 and tapped out
+- Told myself I would be dive back into literature, instead read about three books before stoppinng
+- Thought I would be cool writing a programming language(Lox) interpreter. Wrote about 2 files worth
+  of code and haven't opened the codebase since
+- Convinced myself that I would learn combinatorics by myself. Read about 1 section of 1 chapter of
+  the textbook before I stopped
+- Made myself believe that I would start drawing again literally didn't even start.
+
+The pattern seems to be that I want to build something habitual and just stop actually doing the
+thing before it actually becomes a habit. I also might have cooked myself trying to build every
+habit at the same time.
+
+## The Good Things
+
+Now with the regrets over with a mutitude of pretty good things happened this years. Some of
+highlights include:
+
+- I promised myself to spend more time with friend and family this year I succeeded in doing so
+- I got into UCSB's [BS/MS](https://cs.ucsb.edu/education/graduate/bs-ms) program for computer
+  science
+- Even with so little leetcode I was able to clutch out a internship for 2027
+
+There are bunch of other great things that happned but these 3 right here really made the year for
+me.
+
+## The Unexpected
+
+This year definitely had the most surprises that give me some mixed feelings of joy and dread. AI
+started this year being pretty good at undergraduate STEM and ended the year being the best
+mathmetician in the world. Of the six open
+[Millennium Problems](https://en.wikipedia.org/wiki/Millennium_Prize_Problems), three have been
+solved with AI as of me writing this blog along with massive breakthroughs in other areas of STEM.
+What was most alarming for my field of Computer Science was the refutation of
+[ETH](https://en.wikipedia.org/wiki/Exponential_time_hypothesis) and a lower bound for the
+complexity of
+[Matrix Multiplication](https://en.wikipedia.org/wiki/Matrix_multiplication#Computational_complexity).
+I don't think anyone really expected this to occur.
+
+I saw the last dying gasps of hand written code as AI in just the last three months has gotten good
+enough that I personally don't see people really writing code. The new models simply output better
+code than what most people can write and most of all iterate faster than any human ever could. I
+felt this trajactory at the beginning of the year but would never have imagined hand written code to
+have died by the end of this year.
+
+And to think these are just some of the surprises that came from AI with many more I haven't
+mentioned. Even outside the realm of AI massive things happened that baffled me but discussing that
+stuff would take forever so I'm just gonna stop here.
+
+## The Future
+
+Given what has happned this year I have no idea what 2027 will like. It seems that we are indeed
+accelerating at a rapid pace towards something that I even begin to properly envision. I'll be
+optimistic and say that for the most part we'll be fine and I hope that at the very least I can
+build habits better than this year. I end this reflection with some predictions.
+
+- We will see all the millienium problems resolved or have massive progress be made
+- At least one major cyber attack will occur
+- Major advance in autonomous robotics
+- I will graduate
+
+<Tags tags={frontmatter.tags} />
